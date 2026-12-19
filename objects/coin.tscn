@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bhg4uq86aweau"]
+
+[ext_resource type="Script" uid="uid://c10l3r7hh8kym" path="res://objects/coin.gd" id="1_je4cw"]
+[ext_resource type="Texture2D" uid="uid://bdqntkkwjepca" path="res://coin.png" id="1_s3apc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_je4cw"]
+
+[node name="Coin" type="Area2D" unique_id=709196801]
+script = ExtResource("1_je4cw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=31339157]
+texture = ExtResource("1_s3apc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=581557875]
+shape = SubResource("RectangleShape2D_je4cw")

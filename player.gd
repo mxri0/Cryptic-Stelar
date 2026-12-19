@@ -6,7 +6,19 @@ const JUMP_VELOCITY = -400.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# Controls whether up/down directions are available
+var can_face_vertical := false
+
 var last_direction = "right"
+
+var coins: = 0 
+
+func add_coin(ammount: int = 1) -> void:
+	coins += ammount
+	print(coins , "coins")
+
+
+var last_horizontal_direction = "right"
 
 
 func _physics_process(delta: float) -> void:
@@ -27,15 +39,27 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# Change facing direction (without movement)
-	if Input.is_action_pressed("up"):
-		last_direction = "up"
-	elif Input.is_action_pressed("down"):
-		last_direction = "down"
-	elif direction < 0:
-		last_direction = "left"
-	elif direction > 0:
-		last_direction = "right"
+	# Change facing direction
+	if can_face_vertical:
+		if Input.is_action_pressed("up"):
+			last_direction = "up"
+		elif Input.is_action_pressed("down"):
+			last_direction = "down"
+		elif direction < 0:
+			last_direction = "left"
+			last_horizontal_direction = "left"
+		elif direction > 0:
+			last_direction = "right"
+			last_horizontal_direction = "right"
+	else:
+		if direction < 0:
+			last_direction = "left"
+			last_horizontal_direction = "left"
+		elif direction > 0:
+			last_direction = "right"
+			last_horizontal_direction = "right"
+
+
 
 	# Animations
 	if direction != 0:
@@ -44,3 +68,11 @@ func _physics_process(delta: float) -> void:
 		sprite.play("idle_" + last_direction)
 
 	move_and_slide()
+
+
+
+func set_vertical_facing(enabled: bool) -> void:
+	can_face_vertical = enabled
+
+	if not enabled:
+		last_direction = last_horizontal_direction
