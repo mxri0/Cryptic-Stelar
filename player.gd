@@ -11,6 +11,14 @@ var can_face_vertical := false
 
 var last_direction = "right"
 
+var health: int = 100
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	print("health ", health)
+	if health <= 0:
+		get_tree().reload_current_scene()
+
 var coins: = 0 
 
 func add_coin(ammount: int = 1) -> void:

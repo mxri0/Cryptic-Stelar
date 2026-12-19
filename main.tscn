@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bw52td11mpkku" path="res://antares/up side sheet-Sheet.png" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://l1a385d6fb87" path="res://titels/hell tiles.png" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coin.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cnpi10diullll" path="res://enemys/enemy.tscn" id="12_dg77c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
 atlas = ExtResource("6_kek77")
@@ -220,3 +221,7 @@ tile_set = SubResource("TileSet_4c57u")
 
 [node name="Coin" parent="." unique_id=709196801 instance=ExtResource("11_efxa6")]
 position = Vector2(240, 118)
+
+[node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
+position = Vector2(432, 112)
+scale = Vector2(2, 2)

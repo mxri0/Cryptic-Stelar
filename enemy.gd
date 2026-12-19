@@ -1,0 +1,53 @@
+extends CharacterBody2D
+
+@export var speed: float = 80.0
+@export var damage: int = 25
+@export var attack_cooldown:float = 1.0
+
+var target: Node2D = null
+var can_attack := true
+
+@onready var detection: Area2D = $DetectionArea
+@onready var hit_area:Area2D = $HitArea
+
+func _ready() -> void:
+
+	
+	detection.body_entered.connect(_on_detect_entered)
+	detection.body_exited.connect(_on_detect_exited)
+
+func _on_detect_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		target = body
+		
+func _on_detect_exited(body: Node2D) -> void:
+	if body == target:
+		target = null
+		
+func _physics_process(delta:float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
+	if target:
+		var dir = sign(target.global_position.x - global_position.x)
+		velocity.x = dir * speed
+		if dir != 0:
+			$Sprite2D.flip_h = dir < 0 
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
+		
+	move_and_slide()
+	_try_attack()
+	
+func _try_attack() -> void:
+	if not can_attack:
+		return
+	for body in hit_area.get_overlapping_bodies():
+		if body.has_method("take_damage"):
+			can_attack = false
+			var timer = get_tree().create_timer(attack_cooldown)
+			body.take_damage(damage)
+			await  timer.timeout
+			can_attack = true
+			return
+			
