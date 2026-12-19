@@ -5,6 +5,8 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var coin_label: Label = $"../HUD/CoinLabel"
+
 
 # Controls whether up/down directions are available
 var can_face_vertical := false
@@ -12,6 +14,9 @@ var can_face_vertical := false
 var last_direction = "right"
 
 var health: int = 100
+
+func _ready() -> void:
+	coin_label.text = "Coins: " + str(coins)
 
 func take_damage(amount: int) -> void:
 	health -= amount
@@ -23,7 +28,7 @@ var coins: = 0
 
 func add_coin(ammount: int = 1) -> void:
 	coins += ammount
-	print(coins , "coins")
+	coin_label.text = str("Coins: " + str(coins) )
 
 
 var last_horizontal_direction = "right"

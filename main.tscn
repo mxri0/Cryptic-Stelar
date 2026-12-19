@@ -10,8 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bq3btc3ogf4jm" path="res://antares/Antares front-Sheet.png" id="6_kek77"]
 [ext_resource type="Texture2D" uid="uid://bw52td11mpkku" path="res://antares/up side sheet-Sheet.png" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://l1a385d6fb87" path="res://titels/hell tiles.png" id="10_4c57u"]
-[ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coin.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coins/coin.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cnpi10diullll" path="res://enemys/enemy.tscn" id="12_dg77c"]
+[ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
 atlas = ExtResource("6_kek77")
@@ -195,20 +196,21 @@ sources/0 = SubResource("TileSetAtlasSource_efxa6")
 [node name="Node" type="Node" unique_id=349736217]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1246968763]
+position = Vector2(115, 20)
 script = ExtResource("1_h2yge")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1855595435]
-position = Vector2(123, 74)
+position = Vector2(0, 74)
 scale = Vector2(1.9999999, 2)
 sprite_frames = SubResource("SpriteFrames_kek77")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124442983]
-position = Vector2(123, 78)
+position = Vector2(0, 78)
 shape = SubResource("RectangleShape2D_7mycd")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=483876813]
-position = Vector2(123, 76)
+position = Vector2(0, 78)
 zoom = Vector2(1.905, 1.905)
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
@@ -225,3 +227,18 @@ position = Vector2(240, 118)
 [node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
 position = Vector2(432, 112)
 scale = Vector2(2, 2)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1881992816]
+
+[node name="CoinLabel" type="Label" parent="HUD" unique_id=1375700343]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("13_ycdy4")
+theme_override_font_sizes/font_size = 32
+text = "0"
