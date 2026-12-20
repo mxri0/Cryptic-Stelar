@@ -9,13 +9,13 @@ func _init(card: CardData) -> void:
 	data = card
 	for power in data.powers:
 		levels[power.id] =  1
-		xp[power.id] = 1
+		xp[power.id] = 0
 		
 func get_level(power: PowerData) -> int:
 	return levels[power.id]
 	
 func get_xp(power: PowerData) -> int:
-	return levels[power.id]
+	return xp[power.id]
 	
 func add_xp(amount: int) -> Array[PowerData]:
 	var leveled: Array[PowerData] = []

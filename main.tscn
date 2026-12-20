@@ -197,7 +197,7 @@ sources/0 = SubResource("TileSetAtlasSource_efxa6")
 [node name="Node" type="Node" unique_id=349736217]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1246968763]
-z_index = 1
+z_index = 2
 position = Vector2(113, 22)
 script = ExtResource("1_h2yge")
 
@@ -227,6 +227,7 @@ tile_set = SubResource("TileSet_4c57u")
 position = Vector2(172, 118)
 
 [node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
+z_index = 1
 position = Vector2(432, 112)
 scale = Vector2(2, 2)
 
