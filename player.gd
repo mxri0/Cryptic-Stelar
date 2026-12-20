@@ -31,6 +31,13 @@ func add_coin(ammount: int = 1) -> void:
 	coin_label.text = str("Coins: " + str(coins) )
 
 
+func spend_coins(amount: int) -> bool:
+	if coins < amount:
+		return false
+	coins -= amount
+	coin_label.text ="Coins: " + str(coins)
+	return true
+
 var last_horizontal_direction = "right"
 
 

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://01r6xxl8odkg"]
 
+[ext_resource type="Script" uid="uid://dg03uugfrok5l" path="res://objects/chest/chest.gd" id="1_f2ppc"]
 [ext_resource type="Texture2D" uid="uid://dc8yr7tb7k62m" path="res://objects/chest/chest-Sheet.png" id="1_q5muc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f2ppc"]
@@ -33,6 +34,7 @@ animations = [{
 size = Vector2(18, 16)
 
 [node name="Chest" type="Area2D" unique_id=1345337145]
+script = ExtResource("1_f2ppc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1921829463]
 sprite_frames = SubResource("SpriteFrames_5rr60")

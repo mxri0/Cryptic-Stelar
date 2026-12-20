@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coins/coin.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cnpi10diullll" path="res://enemys/enemy.tscn" id="12_dg77c"]
 [ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://01r6xxl8odkg" path="res://objects/chest/chest.tscn" id="14_w48qg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
 atlas = ExtResource("6_kek77")
@@ -206,6 +207,7 @@ sprite_frames = SubResource("SpriteFrames_kek77")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124442983]
+visibility_layer = 2
 position = Vector2(0, 78)
 shape = SubResource("RectangleShape2D_7mycd")
 
@@ -222,7 +224,7 @@ tile_map_data = PackedByteArray("AAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAACAAQAAAAAAAA
 tile_set = SubResource("TileSet_4c57u")
 
 [node name="Coin" parent="." unique_id=709196801 instance=ExtResource("11_efxa6")]
-position = Vector2(240, 118)
+position = Vector2(172, 118)
 
 [node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
 position = Vector2(432, 112)
@@ -242,3 +244,7 @@ grow_horizontal = 0
 theme_override_fonts/font = ExtResource("13_ycdy4")
 theme_override_font_sizes/font_size = 32
 text = "0"
+
+[node name="Chest" parent="." unique_id=1345337145 instance=ExtResource("14_w48qg")]
+position = Vector2(234, 96)
+scale = Vector2(2, 2)
