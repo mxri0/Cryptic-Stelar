@@ -197,7 +197,8 @@ sources/0 = SubResource("TileSetAtlasSource_efxa6")
 [node name="Node" type="Node" unique_id=349736217]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1246968763]
-position = Vector2(115, 20)
+z_index = 1
+position = Vector2(113, 22)
 script = ExtResource("1_h2yge")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1855595435]
@@ -207,7 +208,6 @@ sprite_frames = SubResource("SpriteFrames_kek77")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124442983]
-visibility_layer = 2
 position = Vector2(0, 78)
 shape = SubResource("RectangleShape2D_7mycd")
 
@@ -246,5 +246,5 @@ theme_override_font_sizes/font_size = 32
 text = "0"
 
 [node name="Chest" parent="." unique_id=1345337145 instance=ExtResource("14_w48qg")]
-position = Vector2(234, 96)
-scale = Vector2(2, 2)
+position = Vector2(240.00002, 100)
+scale = Vector2(1.75, 1.75)
