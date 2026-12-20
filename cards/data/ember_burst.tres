@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="PowerData" format=3 uid="uid://b0eygwabpwol7"]
 
+[ext_resource type="PackedScene" uid="uid://d275ftm4ng3vy" path="res://objects/fireball/fireball.tscn" id="1_4r75n"]
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_sm1bh"]
 
 [resource]
@@ -8,5 +9,6 @@ id = &"ember_burst"
 display_name = "Ember Burst"
 description = "shoot 8 flames very fast"
 kind = 0
-xp_per_level = Array[int]([100, 250, 500])
+effect_sccene = ExtResource("1_4r75n")
+xp_per_level = Array[int]([5, 250, 500])
 metadata/_custom_type_script = "uid://cfyn662x3txyo"

@@ -15,9 +15,51 @@ var last_direction = "right"
 
 var health: int = 100
 
+var power_cooldowns: Dictionary = {}
+
 func _ready() -> void:
 	coin_label.text = "Coins: " + str(coins)
 	
+	# TEMPO
+	CardManager.add_card(load("res://cards/data/red_book.tres"))
+	CardManager.power_leveld_up.connect(func(card, power, level):
+		print("LEVEL UP: ", power.display_name, " -> nivel ", level))
+	
+func _process(delta: float) -> void:
+	for id in power_cooldowns.keys():
+		power_cooldowns[id] = max(0.0, power_cooldowns[id] - delta)
+
+	for slot in CardManager.MAX_SLOTS:
+		if Input.is_action_just_pressed("power_%d" % (slot + 1)):
+			_use_slot_power(slot)
+			
+func _use_slot_power(slot: int) -> void:
+	var card: OwnedCard = CardManager.get_card(slot)
+	if card == null:
+		return
+	for power in card.data.powers:
+		if power.kind == PowerData.Kind.ACTIVE:
+			_use_power(card, power)
+			return
+			
+func _use_power(card: OwnedCard, power: PowerData) -> void:
+	if power.effect_scene == null:
+		return
+	if power_cooldowns.get(power.id, 0.0) > 0.0:
+		return
+	power_cooldowns[power.id] = power.cooldown
+
+	var effect = power.effect_scene.instantiate()
+	get_parent().add_child(effect)
+	effect.global_position = $CollisionShape2D.global_position
+	effect.direction = Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
+	effect.level = card.get_level(power)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_K:
+		var enemy = get_node_or_null("../Enemy")
+		if enemy:
+			enemy.receive_hit(999)
 
 func take_damage(amount: int) -> void:
 	health -= amount

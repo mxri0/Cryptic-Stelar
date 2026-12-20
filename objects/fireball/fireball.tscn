@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d275ftm4ng3vy"]
+
+[ext_resource type="Script" uid="uid://c47tvprh3xebv" path="res://objects/fireball/fireball.gd" id="1_5tmjs"]
+[ext_resource type="Texture2D" uid="uid://bgefkyi17pjyt" path="res://objects/fireball/fireball.png" id="1_b44xw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tmjs"]
+size = Vector2(22, 13)
+
+[node name="Fireball" type="Area2D" unique_id=417592814]
+script = ExtResource("1_5tmjs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=636820324]
+texture = ExtResource("1_b44xw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1962908049]
+position = Vector2(-4, -0.5)
+shape = SubResource("RectangleShape2D_5tmjs")

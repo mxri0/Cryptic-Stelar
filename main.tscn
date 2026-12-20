@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bq3btc3ogf4jm" path="res://antares/Antares front-Sheet.png" id="6_kek77"]
 [ext_resource type="Texture2D" uid="uid://bw52td11mpkku" path="res://antares/up side sheet-Sheet.png" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://l1a385d6fb87" path="res://titels/hell tiles.png" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cb2uclw5rdkhx" path="res://objects/potions/potion.tscn" id="10_vivmo"]
 [ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coins/coin.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cnpi10diullll" path="res://enemys/enemy.tscn" id="12_dg77c"]
 [ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
@@ -224,7 +225,7 @@ tile_map_data = PackedByteArray("AAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAACAAQAAAAAAAA
 tile_set = SubResource("TileSet_4c57u")
 
 [node name="Coin" parent="." unique_id=709196801 instance=ExtResource("11_efxa6")]
-position = Vector2(172, 118)
+position = Vector2(164, 49)
 
 [node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
 z_index = 1
@@ -249,3 +250,7 @@ text = "0"
 [node name="Chest" parent="." unique_id=1345337145 instance=ExtResource("14_w48qg")]
 position = Vector2(240.00002, 100)
 scale = Vector2(1.75, 1.75)
+
+[node name="Potion" parent="." unique_id=1851142436 instance=ExtResource("10_vivmo")]
+position = Vector2(16, 113)
+scale = Vector2(1.53, 1.53)

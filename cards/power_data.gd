@@ -8,6 +8,8 @@ enum Kind {ACTIVE, PASSIVE }
 @export_multiline var description: String
 @export var kind: Kind = Kind.PASSIVE
 @export var icon: Texture2D
+@export var effect_sccene: PackedScene
+@export var cooldown: float = 1.0
 
 ##xp for boock
 
