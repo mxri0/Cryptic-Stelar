@@ -17,6 +17,7 @@ var health: int = 100
 
 func _ready() -> void:
 	coin_label.text = "Coins: " + str(coins)
+	
 
 func take_damage(amount: int) -> void:
 	health -= amount

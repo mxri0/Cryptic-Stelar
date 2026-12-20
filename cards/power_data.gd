@@ -1,0 +1,19 @@
+class_name PowerData
+extends Resource
+
+enum Kind {ACTIVE, PASSIVE }
+
+@export var id: StringName
+@export var display_name: String
+@export_multiline var description: String
+@export var kind: Kind = Kind.PASSIVE
+@export var icon: Texture2D
+
+##xp for boock
+
+@export var xp_per_level: Array[int] = [10,25,50]
+
+func max_level() -> int:
+	return xp_per_level.size() + 1
+	
+	
