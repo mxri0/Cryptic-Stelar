@@ -9,6 +9,6 @@ id = &"ember_burst"
 display_name = "Ember Burst"
 description = "shoot 8 flames very fast"
 kind = 0
-effect_sccene = ExtResource("1_4r75n")
+effect_scene = ExtResource("1_4r75n")
 xp_per_level = Array[int]([5, 250, 500])
 metadata/_custom_type_script = "uid://cfyn662x3txyo"
