@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var speed: float = 80.0
 @export var damage: int = 25
 @export var attack_cooldown:float = 1.0
+@export var health: int = 50
+@export var potion_scene: PackedScene
 
 var target: Node2D = null
 var can_attack := true
@@ -51,3 +53,15 @@ func _try_attack() -> void:
 			can_attack = true
 			return
 			
+			
+func receive_hit(amount: int) -> void:
+	health -= amount
+	if health <= 0:
+		_die()
+
+func _die() -> void:
+	if potion_scene:
+		var potion := potion_scene.instantiate()
+		potion.position = position
+		get_parent().add_child.call_deferred(potion)
+	queue_free()

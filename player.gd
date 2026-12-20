@@ -30,6 +30,9 @@ var coins: = 0
 func add_coin(ammount: int = 1) -> void:
 	coins += ammount
 	coin_label.text = str("Coins: " + str(coins) )
+	
+func collect_potion(family: CardData.Family, xp: int) -> void:
+	CardManager.add_xp(family,xp)
 
 
 func spend_coins(amount: int) -> bool:
