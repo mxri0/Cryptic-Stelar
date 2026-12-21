@@ -88,6 +88,8 @@ func add_coin(ammount: int = 1) -> void:
 func collect_potion(family: CardData.Family, xp: int) -> void:
 	CardManager.add_xp(family,xp)
 
+func collect_crystal(family: CardData.Family, amount: int) -> void:
+	CardManager.add_crystals(family,amount)
 
 func spend_coins(amount: int) -> bool:
 	if coins < amount:

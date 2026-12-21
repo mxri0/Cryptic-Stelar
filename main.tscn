@@ -16,6 +16,7 @@
 [ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://bxvl1ol73d1p" path="res://card_bar.gd" id="14_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://01r6xxl8odkg" path="res://objects/chest/chest.tscn" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://cb6bkw5mtp8tk" path="res://objects/crystals/crystal.tscn" id="17_yaehf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
 atlas = ExtResource("6_kek77")
@@ -230,7 +231,7 @@ position = Vector2(164, 49)
 
 [node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
 z_index = 1
-position = Vector2(432, 112)
+position = Vector2(690, 112)
 scale = Vector2(2, 2)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1881992816]
@@ -285,3 +286,6 @@ scale = Vector2(1.75, 1.75)
 [node name="Potion" parent="." unique_id=1851142436 instance=ExtResource("10_vivmo")]
 position = Vector2(16, 113)
 scale = Vector2(1.53, 1.53)
+
+[node name="Crystal" parent="." unique_id=943374728 instance=ExtResource("17_yaehf")]
+position = Vector2(298, 111)

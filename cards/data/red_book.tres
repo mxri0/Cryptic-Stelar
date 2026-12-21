@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("2_dgt86")
 id = &"red_book"
-display_name = "Tome of Embers"
+display_name = "Tome of Fire"
 description = "flames shots
 enemy on fire
 flame projectile barier"

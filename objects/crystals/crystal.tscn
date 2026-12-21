@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cb6bkw5mtp8tk"]
+
+[ext_resource type="Script" uid="uid://c3w2bupgni2wc" path="res://objects/crystals/crystal.gd" id="1_nby31"]
+[ext_resource type="Texture2D" uid="uid://cjdwuolw1gcd8" path="res://sprites/titels/items-Sheet.png" id="2_e5847"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dab5f"]
+radius = 8.0
+
+[node name="Crystal" type="Area2D" unique_id=943374728]
+script = ExtResource("1_nby31")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=624323751]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_e5847")
+hframes = 8
+vframes = 11
+frame = 50
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=681667088]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_dab5f")

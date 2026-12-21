@@ -2,8 +2,18 @@ extends Node
 
 signal slots_changed
 signal power_leveld_up(card: OwnedCard, power: PowerData, new_level: int)
+signal crystals_changed
+
+
 
 const  MAX_SLOTS := 3 
+
+
+var crystals := {
+	CardData.Family.RED: 0,
+	CardData.Family.GREEN: 0,
+	CardData.Family.BLUE: 0,
+}
 
 var slots: Array[OwnedCard] = []
 
@@ -58,5 +68,10 @@ func add_xp(family: CardData.Family, amount: int) -> void:
 			continue
 		for power in owned.add_xp(amount):
 			power_leveld_up.emit(owned, power, owned.get_level(power))
+
+func add_crystals(family: CardData.Family, amount: int) -> void:
+	crystals[family] += amount
+	crystals_changed.emit()
 	
-				
+func get_crystals(family: CardData.Family) -> int:
+	return crystals[family]

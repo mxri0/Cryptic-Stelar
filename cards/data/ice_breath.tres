@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerData" format=3 uid="uid://cxl121k350555"]
+
+[ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_hlau3"]
+
+[resource]
+script = ExtResource("1_hlau3")
+id = &"ice_breath"
+display_name = "Ice Breath"
+description = "freez enemys around you for a short period of time"
+kind = 0
+metadata/_custom_type_script = "uid://cfyn662x3txyo"
