@@ -48,12 +48,24 @@ func _use_power(card: OwnedCard, power: PowerData) -> void:
 	if power_cooldowns.get(power.id, 0.0) > 0.0:
 		return
 	power_cooldowns[power.id] = power.cooldown
+	
+	var dir := Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
+	var level := card.get_level(power)
+	
+	for i in power.projectile_count:
+		_spawn_effect(power, dir, level)
+		if i < power.projectile_count - 1:
+			await get_tree().create_timer(power.shot_delay).timeout
+			if not is_inside_tree():
+				return	
 
+func _spawn_effect(power: PowerData, dir: Vector2, level: int) -> void:
 	var effect = power.effect_scene.instantiate()
+	effect.direction = dir
+	effect.level = level
+	var spawn_y_offset := 14.0 + randf_range(-6.0, 6.0)
+	effect.position = $CollisionShape2D.global_position + Vector2(0, spawn_y_offset)
 	get_parent().add_child(effect)
-	effect.global_position = $CollisionShape2D.global_position
-	effect.direction = Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
-	effect.level = card.get_level(power)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_K:

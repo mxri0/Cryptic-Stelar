@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cb2uclw5rdkhx"]
 
 [ext_resource type="Script" uid="uid://biwe2j20k8cuy" path="res://objects/potions/potion.gd" id="1_1by3s"]
-[ext_resource type="Texture2D" uid="uid://cjdwuolw1gcd8" path="res://titels/items-Sheet.png" id="2_yxw00"]
+[ext_resource type="Texture2D" uid="uid://cjdwuolw1gcd8" path="res://sprites/titels/items-Sheet.png" id="2_yxw00"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yxw00"]
 

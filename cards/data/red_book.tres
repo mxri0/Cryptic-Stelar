@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dm2xrdegffn7h"]
 
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_6h2xl"]
+[ext_resource type="Texture2D" uid="uid://bmo1qmjglhfbq" path="res://sprites/items/books/red_book_icon.tres" id="1_nitfl"]
 [ext_resource type="Script" uid="uid://dsvei4xjffy6b" path="res://cards/card_data.gd" id="2_dgt86"]
 [ext_resource type="Resource" uid="uid://b0eygwabpwol7" path="res://cards/data/ember_burst.tres" id="2_nitfl"]
 
@@ -11,5 +12,6 @@ display_name = "Tome of Embers"
 description = "flames shots
 enemy on fire
 flame projectile barier"
+icon = ExtResource("1_nitfl")
 powers = Array[ExtResource("1_6h2xl")]([ExtResource("2_nitfl")])
 metadata/_custom_type_script = "uid://dsvei4xjffy6b"
