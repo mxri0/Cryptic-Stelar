@@ -15,9 +15,6 @@ enum Kind {ACTIVE, PASSIVE }
 
 ##xp for boock
 
-@export var xp_per_level: Array[int] = [10,25,50]
 
-func max_level() -> int:
-	return xp_per_level.size() + 1
 	
 	

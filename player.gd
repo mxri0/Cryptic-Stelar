@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 
 const SPEED = 200.0
@@ -22,8 +21,7 @@ func _ready() -> void:
 	
 	# TEMPO
 	CardManager.add_card(load("res://cards/data/red_book.tres"))
-	CardManager.power_leveld_up.connect(func(card, power, level):
-		print("LEVEL UP: ", power.display_name, " -> nivel ", level))
+	RunProgress.leveled_up.connect(func(level): print("LEVEL UP -> nivel ", level))
 	
 func _process(delta: float) -> void:
 	for id in power_cooldowns.keys():
@@ -50,19 +48,17 @@ func _use_power(card: OwnedCard, power: PowerData) -> void:
 	power_cooldowns[power.id] = power.cooldown
 	
 	var dir := Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
-	var level := card.get_level(power)
 	
 	for i in power.projectile_count:
-		_spawn_effect(power, dir, level)
+		_spawn_effect(power, dir)
 		if i < power.projectile_count - 1:
 			await get_tree().create_timer(power.shot_delay).timeout
 			if not is_inside_tree():
 				return	
 
-func _spawn_effect(power: PowerData, dir: Vector2, level: int) -> void:
+func _spawn_effect(power: PowerData, dir: Vector2) -> void:
 	var effect = power.effect_scene.instantiate()
 	effect.direction = dir
-	effect.level = level
 	var spawn_y_offset := 14.0 + randf_range(-6.0, 6.0)
 	effect.position = $CollisionShape2D.global_position + Vector2(0, spawn_y_offset)
 	get_parent().add_child(effect)
@@ -77,6 +73,8 @@ func take_damage(amount: int) -> void:
 	health -= amount
 	print("health ", health)
 	if health <= 0:
+		RunProgress.reset_run()
+		CardManager.reset_run()
 		get_tree().reload_current_scene()
 
 var coins: = 0 
@@ -85,8 +83,8 @@ func add_coin(ammount: int = 1) -> void:
 	coins += ammount
 	coin_label.text = str("Coins: " + str(coins) )
 	
-func collect_potion(family: CardData.Family, xp: int) -> void:
-	CardManager.add_xp(family,xp)
+func collect_potion(xp: int) -> void:
+	RunProgress.add_xp(xp)
 
 func collect_crystal(family: CardData.Family, amount: int) -> void:
 	CardManager.add_crystals(family,amount)
@@ -103,15 +101,13 @@ var last_horizontal_direction = "right"
 
 func _physics_process(delta: float) -> void:
 
-	# Gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Jump
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Movement left and right
+	# left and right
 	var direction = Input.get_axis("left", "right")
 
 	if direction:
@@ -119,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# Change facing direction
+	# facing direction
 	if can_face_vertical:
 		if Input.is_action_pressed("up"):
 			last_direction = "up"

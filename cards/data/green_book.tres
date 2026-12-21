@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_36535"]
 [ext_resource type="Texture2D" uid="uid://dpahfox46ardw" path="res://sprites/items/books/green_book_icon.tres" id="1_wvrwl"]
 [ext_resource type="Script" uid="uid://dsvei4xjffy6b" path="res://cards/card_data.gd" id="2_wvrwl"]
+[ext_resource type="Resource" uid="uid://i4e41rrcktx1" path="res://cards/data/thorn_rise.tres" id="3_iyehp"]
 
 [resource]
 script = ExtResource("2_wvrwl")
@@ -10,4 +11,5 @@ id = &"green_book"
 display_name = "Tome of Nature"
 family = 1
 icon = ExtResource("1_wvrwl")
+powers = Array[ExtResource("1_36535")]([ExtResource("3_iyehp")])
 metadata/_custom_type_script = "uid://dsvei4xjffy6b"

@@ -1,0 +1,320 @@
+[gd_scene format=4 uid="uid://cl55c3wsbobj"]
+
+[ext_resource type="Script" uid="uid://2hpc2rbbhc8n" path="res://player.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c0o5h8uilaan8" path="res://antares/Antares front.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://coixu4l15orhr" path="res://antares/left side.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://d0dhv87pqwh17" path="res://antares/right side.png" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://bvwss123csq75" path="res://antares/back side.png" id="5_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bei0t5hkdd1xy" path="res://antares/left side sheet.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://da0k03kac4ywo" path="res://antares/right side-Sheet.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://bq3btc3ogf4jm" path="res://antares/Antares front-Sheet.png" id="6_kek77"]
+[ext_resource type="Texture2D" uid="uid://bw52td11mpkku" path="res://antares/up side sheet-Sheet.png" id="9_4c57u"]
+[ext_resource type="Texture2D" uid="uid://l1a385d6fb87" path="res://sprites/titels/hell tiles.png" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cb2uclw5rdkhx" path="res://objects/potions/potion.tscn" id="10_vivmo"]
+[ext_resource type="PackedScene" uid="uid://bhg4uq86aweau" path="res://objects/coins/coin.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cnpi10diullll" path="res://enemys/enemy.tscn" id="12_dg77c"]
+[ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
+[ext_resource type="Script" uid="uid://bxvl1ol73d1p" path="res://card_bar.gd" id="14_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://01r6xxl8odkg" path="res://objects/chest/chest.tscn" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://c1x542a42tcvf" path="res://progress/xp_bar.gd" id="15_074og"]
+[ext_resource type="PackedScene" uid="uid://cb6bkw5mtp8tk" path="res://objects/crystals/crystal.tscn" id="17_yaehf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("6_kek77")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaehf"]
+atlas = ExtResource("6_kek77")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_074og"]
+atlas = ExtResource("6_kek77")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cegan"]
+atlas = ExtResource("6_kek77")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
+atlas = ExtResource("6_5vw27")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("6_5vw27")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("6_5vw27")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("6_5vw27")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("6_272bh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("6_272bh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
+atlas = ExtResource("6_272bh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
+atlas = ExtResource("6_272bh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82xsv"]
+atlas = ExtResource("9_4c57u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_getpj"]
+atlas = ExtResource("9_4c57u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryguw"]
+atlas = ExtResource("9_4c57u")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
+atlas = ExtResource("9_4c57u")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kek77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h2yge")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7mycd")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_272bh")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_5vw27")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaehf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_074og")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cegan")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg77c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c57u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efxa6")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82xsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_getpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryguw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d13ii")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(16, 56)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efxa6"]
+texture = ExtResource("10_4c57u")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_4c57u"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_efxa6")
+
+[node name="Node" type="Node" unique_id=349736217]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1246968763]
+z_index = 2
+position = Vector2(113, 22)
+script = ExtResource("1_h2yge")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1855595435]
+position = Vector2(0, 74)
+scale = Vector2(1.9999999, 2)
+sprite_frames = SubResource("SpriteFrames_kek77")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124442983]
+position = Vector2(0, 78)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=483876813]
+position = Vector2(0, 78)
+zoom = Vector2(1.905, 1.905)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+rotation_smoothing_enabled = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=132210686]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAACAAQAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAD//wQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAZAAQAAAAAAAAAAAAaAAQAAAAAAAAAAAAbAAQAAAAAAAAAAAAcAAQAAAAAAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAAAAAAAAAAfAAQAAAAAAAAAAAAgAAQAAAAAAAAAAAAhAAQAAAAAAAAAAAAiAAQAAAAAAAAAAAAjAAQAAAAAAAAAAAAkAAQAAAAAAAAAAAAlAAQAAAAAAAAAAAAmAAQAAAAAAAAAAAAnAAQAAAAAAAAAAAAoAAQAAAAAAAAAAAApAAQAAAAAAAAAAAAqAAQAAAAAAAAAAAArAAQAAAAAAAAAAAAsAAQAAAAAAAAAAAAtAAQAAAAAAAAAAAAtAAMAAAAAAAAAAAAuAAMAAAAAAAAAAAAuAAQAAAAAAAAAAAAvAAQAAAAAAAAAAAAwAAQAAAAAAAAAAAAxAAQAAAAAAAAAAAAyAAQAAAAAAAAAAAAsAAMAAAAAAAAAAAArAAMAAAAAAAAAAAAqAAMAAAAAAAAAAAApAAMAAAAAAAAAAAAvAAMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_4c57u")
+
+[node name="Coin" parent="." unique_id=709196801 instance=ExtResource("11_efxa6")]
+position = Vector2(164, 49)
+
+[node name="Enemy" parent="." unique_id=1970811370 instance=ExtResource("12_dg77c")]
+z_index = 1
+position = Vector2(690, 112)
+scale = Vector2(2, 2)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1881992816]
+
+[node name="CoinLabel" type="Label" parent="HUD" unique_id=1375700343]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("13_ycdy4")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="CardBar" type="HBoxContainer" parent="HUD" unique_id=1797016412]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+script = ExtResource("14_2cqfq")
+
+[node name="Slot1" type="TextureRect" parent="HUD/CardBar" unique_id=54835555]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot2" type="TextureRect" parent="HUD/CardBar" unique_id=825255183]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot3" type="TextureRect" parent="HUD/CardBar" unique_id=1790685454]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="XpBar" type="ProgressBar" parent="HUD" unique_id=311682390]
+custom_minimum_size = Vector2(300, 24)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 34.0
+grow_horizontal = 2
+show_percentage = false
+script = ExtResource("15_074og")
+
+[node name="LevelLabel" type="Label" parent="HUD/XpBar" unique_id=921805525]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chest" parent="." unique_id=1345337145 instance=ExtResource("14_w48qg")]
+position = Vector2(240.00002, 100)
+scale = Vector2(1.75, 1.75)
+
+[node name="Potion" parent="." unique_id=1851142436 instance=ExtResource("10_vivmo")]
+position = Vector2(16, 113)
+scale = Vector2(1.53, 1.53)
+
+[node name="Potion2" parent="." unique_id=953473479 instance=ExtResource("10_vivmo")]
+position = Vector2(350, 110)
+scale = Vector2(1.53, 1.53)
+
+[node name="Potion3" parent="." unique_id=1931728921 instance=ExtResource("10_vivmo")]
+position = Vector2(290, 46)
+scale = Vector2(1.53, 1.53)
+
+[node name="Crystal" parent="." unique_id=943374728 instance=ExtResource("17_yaehf")]
+position = Vector2(298, 111)

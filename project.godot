@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 CardManager="*uid://cwsg0osi547i0"
+RunProgress="*uid://bqht4hwaqtofb"
 
 [display]
 

@@ -1,7 +1,6 @@
 extends Node
 
 signal slots_changed
-signal power_leveld_up(card: OwnedCard, power: PowerData, new_level: int)
 signal crystals_changed
 
 
@@ -62,13 +61,6 @@ func replace_card(slot: int, card: CardData) -> bool:
 	slots_changed.emit()
 	return true	
 	
-func add_xp(family: CardData.Family, amount: int) -> void:
-	for owned in equipped_cards():
-		if owned.data.family != family:
-			continue
-		for power in owned.add_xp(amount):
-			power_leveld_up.emit(owned, power, owned.get_level(power))
-
 func add_crystals(family: CardData.Family, amount: int) -> void:
 	crystals[family] += amount
 	crystals_changed.emit()

@@ -30,8 +30,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5muc"]
-size = Vector2(18, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_074og"]
+radius = 30.0
 
 [node name="Chest" type="Area2D" unique_id=1345337145]
 script = ExtResource("1_f2ppc")
@@ -42,4 +42,4 @@ animation = &"chest close"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654450936]
 position = Vector2(0, 8)
-shape = SubResource("RectangleShape2D_q5muc")
+shape = SubResource("CircleShape2D_074og")

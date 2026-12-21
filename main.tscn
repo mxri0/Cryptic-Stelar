@@ -16,6 +16,7 @@
 [ext_resource type="FontFile" uid="uid://q4mul0uxtquk" path="res://fonts/LowresPixel-Regular.otf" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://bxvl1ol73d1p" path="res://card_bar.gd" id="14_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://01r6xxl8odkg" path="res://objects/chest/chest.tscn" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://c1x542a42tcvf" path="res://progress/xp_bar.gd" id="15_074og"]
 [ext_resource type="PackedScene" uid="uid://cb6bkw5mtp8tk" path="res://objects/crystals/crystal.tscn" id="17_yaehf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
@@ -279,6 +280,26 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="XpBar" type="ProgressBar" parent="HUD" unique_id=311682390]
+custom_minimum_size = Vector2(300, 24)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 34.0
+grow_horizontal = 2
+show_percentage = false
+script = ExtResource("15_074og")
+
+[node name="LevelLabel" type="Label" parent="HUD/XpBar" unique_id=921805525]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Chest" parent="." unique_id=1345337145 instance=ExtResource("14_w48qg")]
 position = Vector2(240.00002, 100)
 scale = Vector2(1.75, 1.75)
@@ -287,5 +308,13 @@ scale = Vector2(1.75, 1.75)
 position = Vector2(16, 113)
 scale = Vector2(1.53, 1.53)
 
+[node name="Potion2" parent="." unique_id=953473479 instance=ExtResource("10_vivmo")]
+position = Vector2(350, 110)
+scale = Vector2(1.53, 1.53)
+
+[node name="Potion3" parent="." unique_id=1931728921 instance=ExtResource("10_vivmo")]
+position = Vector2(290, 46)
+scale = Vector2(1.53, 1.53)
+
 [node name="Crystal" parent="." unique_id=943374728 instance=ExtResource("17_yaehf")]
-position = Vector2(298, 111)
+position = Vector2(308, 111)

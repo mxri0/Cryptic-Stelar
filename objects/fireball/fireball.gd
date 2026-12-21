@@ -6,7 +6,6 @@ extends Area2D
 @export var lifetime: float = 2.0
 
 var direction := Vector2.RIGHT
-var level := 1
 
 
 func _ready() -> void:
@@ -25,5 +24,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		return  # e playerul, il ignor
 	if body.has_method("receive_hit"):
-		body.receive_hit(base_damage + damage_per_level * (level - 1))
+		body.receive_hit(base_damage)
 	queue_free()
