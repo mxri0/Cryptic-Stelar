@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://01r6xxl8odkg" path="res://objects/chest/chest.tscn" id="14_w48qg"]
 [ext_resource type="Script" uid="uid://c1x542a42tcvf" path="res://progress/xp_bar.gd" id="15_074og"]
 [ext_resource type="PackedScene" uid="uid://cb6bkw5mtp8tk" path="res://objects/crystals/crystal.tscn" id="17_yaehf"]
+[ext_resource type="Script" uid="uid://dewe8n5dj6alf" path="res://progress/level_up_screen.gd" id="19_cegan"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
 atlas = ExtResource("6_kek77")
@@ -318,3 +319,59 @@ scale = Vector2(1.53, 1.53)
 
 [node name="Crystal" parent="." unique_id=943374728 instance=ExtResource("17_yaehf")]
 position = Vector2(308, 111)
+
+[node name="LevelUpScreen" type="CanvasLayer" parent="." unique_id=1823522032]
+layer = 10
+script = ExtResource("19_cegan")
+
+[node name="Dim" type="ColorRect" parent="LevelUpScreen" unique_id=923823436]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Box" type="VBoxContainer" parent="LevelUpScreen/Dim" unique_id=833545502]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelUpScreen/Dim/Box" unique_id=883239894]
+layout_mode = 2
+text = "New Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="HBoxContainer" parent="LevelUpScreen/Dim/Box" unique_id=911712018]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Option1" type="Button" parent="LevelUpScreen/Dim/Box/Options" unique_id=984577672]
+custom_minimum_size = Vector2(220, 140)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_ycdy4")
+autowrap_mode = 2
+
+[node name="Option2" type="Button" parent="LevelUpScreen/Dim/Box/Options" unique_id=985433128]
+custom_minimum_size = Vector2(220, 140)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_ycdy4")
+autowrap_mode = 2
+
+[node name="Option3" type="Button" parent="LevelUpScreen/Dim/Box/Options" unique_id=1105800315]
+custom_minimum_size = Vector2(220, 140)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_ycdy4")
+autowrap_mode = 2

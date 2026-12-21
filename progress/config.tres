@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ProgressConfig" format=3 uid="uid://dk7tbwf3sn7yu"]
+
+[ext_resource type="Script" uid="uid://cjvt3clq0pqtt" path="res://progress/progress_config.gd" id="1_esr24"]
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="2_tkhve"]
+[ext_resource type="Resource" uid="uid://cjp2mfin30uc7" path="res://upgrades/damge_up.tres" id="3_wn3gj"]
+[ext_resource type="Resource" uid="uid://bjta370n83ljw" path="res://upgrades/health_up.tres" id="4_1kq8p"]
+[ext_resource type="Resource" uid="uid://dleatw0o65orh" path="res://upgrades/magnet_up.tres" id="5_bq4tf"]
+[ext_resource type="Resource" uid="uid://l1uau2ccswas" path="res://upgrades/speed_up.tres" id="6_mbylq"]
+
+[resource]
+script = ExtResource("1_esr24")
+upgrades = Array[ExtResource("2_tkhve")]([ExtResource("3_wn3gj"), ExtResource("4_1kq8p"), ExtResource("5_bq4tf"), ExtResource("6_mbylq")])
+metadata/_custom_type_script = "uid://cjvt3clq0pqtt"

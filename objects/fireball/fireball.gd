@@ -2,7 +2,6 @@ extends Area2D
 
 @export var speed: float = 300.0
 @export var base_damage: int = 10
-@export var damage_per_level: int = 5
 @export var lifetime: float = 2.0
 
 var direction := Vector2.RIGHT
@@ -24,5 +23,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		return  # e playerul, il ignor
 	if body.has_method("receive_hit"):
-		body.receive_hit(base_damage)
-	queue_free()
+		var mult: float = 1.0 + RunProgress.get_stat(Upgrade.Stat.DAMAGE)
+		body.receive_hit(roundi(base_damage * mult))

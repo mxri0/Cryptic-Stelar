@@ -21,7 +21,7 @@ func _ready() -> void:
 	
 	# TEMPO
 	CardManager.add_card(load("res://cards/data/red_book.tres"))
-	RunProgress.leveled_up.connect(func(level): print("LEVEL UP -> nivel ", level))
+	RunProgress.taken.connect(_on_upgrade)
 	
 func _process(delta: float) -> void:
 	for id in power_cooldowns.keys():
@@ -69,6 +69,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if enemy:
 			enemy.receive_hit(999)
 
+func _on_upgrade(up: Upgrade) -> void:
+	if up.stat == Upgrade.Stat.HEALTH:
+		health += int(up.amount)
+
+
 func take_damage(amount: int) -> void:
 	health -= amount
 	print("health ", health)
@@ -109,11 +114,12 @@ func _physics_process(delta: float) -> void:
 
 	# left and right
 	var direction = Input.get_axis("left", "right")
+	var speed: float = SPEED * (1.0 + RunProgress.get_stat(Upgrade.Stat.SPEED))
 
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 
 	# facing direction
 	if can_face_vertical:

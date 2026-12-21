@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cjp2mfin30uc7"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_spmef"]
+
+[resource]
+script = ExtResource("1_spmef")
+id = &"damage_up"
+title = "Damage 10%"
+text = "deal 10% more damage"
+stat = 2
+amount = 0.1
+max_stacks = 10
+metadata/_custom_type_script = "uid://dspg86ucrj021"

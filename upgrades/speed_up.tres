@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://l1uau2ccswas"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_uvlk4"]
+
+[resource]
+script = ExtResource("1_uvlk4")
+id = &"speed_up"
+title = "Speed +20%"
+text = "are you sonic?"
+stat = 1
+amount = 0.2
+max_stacks = 10
+metadata/_custom_type_script = "uid://dspg86ucrj021"

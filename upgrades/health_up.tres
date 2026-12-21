@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bjta370n83ljw"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_aoywk"]
+
+[resource]
+script = ExtResource("1_aoywk")
+id = &"health_up"
+title = "Health +30"
+text = "Live longer (i hope so)"
+amount = 30.0
+metadata/_custom_type_script = "uid://dspg86ucrj021"

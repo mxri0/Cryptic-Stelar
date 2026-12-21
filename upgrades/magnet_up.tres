@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dleatw0o65orh"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_ku8dx"]
+
+[resource]
+script = ExtResource("1_ku8dx")
+id = &"magnet_up"
+title = "Magnet 10%"
+text = "You become a magnet"
+stat = 3
+amount = 40.0
+metadata/_custom_type_script = "uid://dspg86ucrj021"
