@@ -12,9 +12,7 @@ enum Kind {ACTIVE, PASSIVE }
 @export var cooldown: float = 1.0
 @export var projectile_count: int =1
 @export var shot_delay: float = 0.05
-
-##xp for boock
-
+@export var upgrades: Array[Upgrade]
 
 	
 	

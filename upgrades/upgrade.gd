@@ -1,7 +1,7 @@
 class_name Upgrade
 extends Resource
 
-enum Stat {HEALTH, SPEED, DAMAGE, MAGNET}
+enum Stat {HEALTH, SPEED, DAMAGE, MAGNET, COUNT, COOLDOWN}
 
 @export var id: StringName
 @export var title: String

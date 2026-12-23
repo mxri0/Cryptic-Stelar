@@ -308,6 +308,7 @@ scale = Vector2(1.75, 1.75)
 [node name="Potion" parent="." unique_id=1851142436 instance=ExtResource("10_vivmo")]
 position = Vector2(16, 113)
 scale = Vector2(1.53, 1.53)
+xp = 20
 
 [node name="Potion2" parent="." unique_id=953473479 instance=ExtResource("10_vivmo")]
 position = Vector2(350, 110)
@@ -322,6 +323,7 @@ position = Vector2(308, 111)
 
 [node name="LevelUpScreen" type="CanvasLayer" parent="." unique_id=1823522032]
 layer = 10
+visible = false
 script = ExtResource("19_cegan")
 
 [node name="Dim" type="ColorRect" parent="LevelUpScreen" unique_id=923823436]

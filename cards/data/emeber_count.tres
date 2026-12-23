@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bjhcfr27d0dqq"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_k83c4"]
+
+[resource]
+script = ExtResource("1_k83c4")
+id = &"ember_count"
+title = "It's Getting Brighter"
+text = "+2 more flames"
+stat = 4
+amount = 2.0
+metadata/_custom_type_script = "uid://dspg86ucrj021"

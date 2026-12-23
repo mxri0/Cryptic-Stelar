@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bavsfqserpdb2"]
+
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="1_f0da3"]
+
+[resource]
+script = ExtResource("1_f0da3")
+id = &"ember_damage"
+title = "Its Geting Hoter"
+text = "20% more damage"
+stat = 2
+amount = 0.2
+max_stacks = 10
+metadata/_custom_type_script = "uid://dspg86ucrj021"

@@ -6,8 +6,13 @@
 [ext_resource type="Resource" uid="uid://bjta370n83ljw" path="res://upgrades/health_up.tres" id="4_1kq8p"]
 [ext_resource type="Resource" uid="uid://dleatw0o65orh" path="res://upgrades/magnet_up.tres" id="5_bq4tf"]
 [ext_resource type="Resource" uid="uid://l1uau2ccswas" path="res://upgrades/speed_up.tres" id="6_mbylq"]
+[ext_resource type="Resource" uid="uid://bjhcfr27d0dqq" path="res://cards/data/emeber_count.tres" id="7_mbylq"]
+[ext_resource type="Resource" uid="uid://bavsfqserpdb2" path="res://cards/data/ember_damage.tres" id="8_bfi83"]
+[ext_resource type="Resource" uid="uid://d3mebgfib8kw3" path="res://cards/data/ember_cooldown.tres" id="9_timdv"]
 
 [resource]
 script = ExtResource("1_esr24")
-upgrades = Array[ExtResource("2_tkhve")]([ExtResource("3_wn3gj"), ExtResource("4_1kq8p"), ExtResource("5_bq4tf"), ExtResource("6_mbylq")])
+upgrades = Array[ExtResource("2_tkhve")]([ExtResource("3_wn3gj"), ExtResource("4_1kq8p"), ExtResource("5_bq4tf"), ExtResource("6_mbylq"), ExtResource("7_mbylq"), ExtResource("8_bfi83"), ExtResource("9_timdv")])
+unlock_chance = 1.0
+unlock_levels = Array[int]([4])
 metadata/_custom_type_script = "uid://cjvt3clq0pqtt"

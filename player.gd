@@ -45,20 +45,24 @@ func _use_power(card: OwnedCard, power: PowerData) -> void:
 		return
 	if power_cooldowns.get(power.id, 0.0) > 0.0:
 		return
-	power_cooldowns[power.id] = power.cooldown
-	
+	var less = card.get_stat(power, Upgrade.Stat.COOLDOWN)
+	power_cooldowns[power.id] = power.cooldown * (1.0 - less)
+
 	var dir := Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
-	
-	for i in power.projectile_count:
-		_spawn_effect(power, dir)
-		if i < power.projectile_count - 1:
+	var count = power.projectile_count + int(card.get_stat(power, Upgrade.Stat.COUNT))
+	var damage = card.get_stat(power, Upgrade.Stat.DAMAGE)
+
+	for i in count:
+		_spawn_effect(power, dir, damage)
+		if i < count - 1:
 			await get_tree().create_timer(power.shot_delay).timeout
 			if not is_inside_tree():
-				return	
+				return
 
-func _spawn_effect(power: PowerData, dir: Vector2) -> void:
+func _spawn_effect(power: PowerData, dir: Vector2, damage: float) -> void:
 	var effect = power.effect_scene.instantiate()
 	effect.direction = dir
+	effect.bonus = damage
 	var spawn_y_offset := 14.0 + randf_range(-6.0, 6.0)
 	effect.position = $CollisionShape2D.global_position + Vector2(0, spawn_y_offset)
 	get_parent().add_child(effect)

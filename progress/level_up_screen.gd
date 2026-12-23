@@ -21,7 +21,8 @@ func _on_level_up(_level: int) -> void:
 			
 			
 func _show_options() -> void:
-	options = UpgradePool.roll(RunProgress.config.option_count)
+	var level = RunProgress.level - pending + 1
+	options = UpgradePool.roll(RunProgress.config.option_count, level)
 	if options.is_empty():
 		_close()
 		return
