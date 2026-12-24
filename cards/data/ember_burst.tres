@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://d275ftm4ng3vy" path="res://objects/fireball/fireball.tscn" id="1_4r75n"]
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_sm1bh"]
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="3_mp68d"]
+[ext_resource type="Resource" uid="uid://bjhcfr27d0dqq" path="res://cards/data/emeber_count.tres" id="4_0uv7k"]
+[ext_resource type="Resource" uid="uid://bavsfqserpdb2" path="res://cards/data/ember_damage.tres" id="5_th0bi"]
+[ext_resource type="Resource" uid="uid://d3mebgfib8kw3" path="res://cards/data/ember_cooldown.tres" id="6_w2eog"]
 
 [resource]
 script = ExtResource("1_sm1bh")
@@ -11,5 +15,5 @@ description = "shoot 8 flames very fast"
 kind = 0
 effect_scene = ExtResource("1_4r75n")
 projectile_count = 8
-xp_per_level = Array[int]([5, 250, 500])
+upgrades = Array[ExtResource("3_mp68d")]([ExtResource("4_0uv7k"), ExtResource("5_th0bi"), ExtResource("6_w2eog")])
 metadata/_custom_type_script = "uid://cfyn662x3txyo"

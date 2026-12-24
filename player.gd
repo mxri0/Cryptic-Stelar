@@ -19,8 +19,7 @@ var power_cooldowns: Dictionary = {}
 func _ready() -> void:
 	coin_label.text = "Coins: " + str(coins)
 	
-	# TEMPO
-	CardManager.add_card(load("res://cards/data/red_book.tres"))
+	
 	RunProgress.taken.connect(_on_upgrade)
 	
 func _process(delta: float) -> void:
@@ -82,6 +81,8 @@ func take_damage(amount: int) -> void:
 	health -= amount
 	print("health ", health)
 	if health <= 0:
+		SaveData.add_cards()
+		SaveData.died =true
 		RunProgress.reset_run()
 		CardManager.reset_run()
 		get_tree().reload_current_scene()

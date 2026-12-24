@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var boss = false
 @export var speed: float = 80.0
 @export var damage: int = 25
 @export var attack_cooldown:float = 1.0
@@ -64,4 +65,6 @@ func _die() -> void:
 		var potion := potion_scene.instantiate()
 		potion.position = position
 		get_parent().add_child.call_deferred(potion)
+	if boss:
+		get_tree().current_scene.get_node("CardScreen").show_boss()
 	queue_free()

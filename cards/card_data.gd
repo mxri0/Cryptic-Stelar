@@ -9,3 +9,4 @@ enum Family {RED, GREEN, BLUE}
 @export var family : Family = Family.RED
 @export var icon: Texture2D
 @export var powers: Array[PowerData] = []
+@export var weight: float = 1.0

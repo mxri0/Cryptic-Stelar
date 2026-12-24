@@ -1,18 +1,18 @@
 [gd_resource type="Resource" script_class="ProgressConfig" format=3 uid="uid://dk7tbwf3sn7yu"]
 
+[ext_resource type="Script" uid="uid://dsvei4xjffy6b" path="res://cards/card_data.gd" id="1_bfi83"]
 [ext_resource type="Script" uid="uid://cjvt3clq0pqtt" path="res://progress/progress_config.gd" id="1_esr24"]
+[ext_resource type="Resource" uid="uid://dm2xrdegffn7h" path="res://cards/data/red_book.tres" id="2_timdv"]
 [ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="2_tkhve"]
+[ext_resource type="Resource" uid="uid://chvg2knxims5l" path="res://cards/data/blue_book.tres" id="3_t2x54"]
 [ext_resource type="Resource" uid="uid://cjp2mfin30uc7" path="res://upgrades/damge_up.tres" id="3_wn3gj"]
 [ext_resource type="Resource" uid="uid://bjta370n83ljw" path="res://upgrades/health_up.tres" id="4_1kq8p"]
+[ext_resource type="Resource" uid="uid://lclorirxoivk" path="res://cards/data/green_book.tres" id="4_b4ea5"]
 [ext_resource type="Resource" uid="uid://dleatw0o65orh" path="res://upgrades/magnet_up.tres" id="5_bq4tf"]
 [ext_resource type="Resource" uid="uid://l1uau2ccswas" path="res://upgrades/speed_up.tres" id="6_mbylq"]
-[ext_resource type="Resource" uid="uid://bjhcfr27d0dqq" path="res://cards/data/emeber_count.tres" id="7_mbylq"]
-[ext_resource type="Resource" uid="uid://bavsfqserpdb2" path="res://cards/data/ember_damage.tres" id="8_bfi83"]
-[ext_resource type="Resource" uid="uid://d3mebgfib8kw3" path="res://cards/data/ember_cooldown.tres" id="9_timdv"]
 
 [resource]
 script = ExtResource("1_esr24")
-upgrades = Array[ExtResource("2_tkhve")]([ExtResource("3_wn3gj"), ExtResource("4_1kq8p"), ExtResource("5_bq4tf"), ExtResource("6_mbylq"), ExtResource("7_mbylq"), ExtResource("8_bfi83"), ExtResource("9_timdv")])
-unlock_chance = 1.0
-unlock_levels = Array[int]([4])
+upgrades = Array[ExtResource("2_tkhve")]([ExtResource("3_wn3gj"), ExtResource("4_1kq8p"), ExtResource("5_bq4tf"), ExtResource("6_mbylq")])
+cards = Array[ExtResource("1_bfi83")]([ExtResource("2_timdv"), ExtResource("3_t2x54"), ExtResource("4_b4ea5")])
 metadata/_custom_type_script = "uid://cjvt3clq0pqtt"

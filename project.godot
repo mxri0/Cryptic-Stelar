@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 CardManager="*uid://cwsg0osi547i0"
 RunProgress="*uid://bqht4hwaqtofb"
+SaveData="*uid://bwu1fo7nle5ey"
 
 [display]
 

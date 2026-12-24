@@ -7,3 +7,4 @@ extends Resource
 @export var upgrades: Array[Upgrade] = []
 @export var unlock_chance: float = 0.15
 @export var unlock_levels: Array[int] = []
+@export var cards: Array[CardData] = []
