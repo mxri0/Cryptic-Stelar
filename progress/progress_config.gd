@@ -8,3 +8,4 @@ extends Resource
 @export var unlock_chance: float = 0.15
 @export var unlock_levels: Array[int] = []
 @export var cards: Array[CardData] = []
+@export var awake_bonus: float = 0.25

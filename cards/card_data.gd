@@ -10,3 +10,4 @@ enum Family {RED, GREEN, BLUE}
 @export var icon: Texture2D
 @export var powers: Array[PowerData] = []
 @export var weight: float = 1.0
+@export var awaken_power: PowerData

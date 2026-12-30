@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -400.0
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var coin_label: Label = $"../HUD/CoinLabel"
 
+var  casting = false
 
 # Controls whether up/down directions are available
 var can_face_vertical := false
@@ -18,8 +19,7 @@ var power_cooldowns: Dictionary = {}
 
 func _ready() -> void:
 	coin_label.text = "Coins: " + str(coins)
-	
-	
+	sprite.animation_finished.connect(_on_anim_finished)
 	RunProgress.taken.connect(_on_upgrade)
 	
 func _process(delta: float) -> void:
@@ -34,7 +34,7 @@ func _use_slot_power(slot: int) -> void:
 	var card: OwnedCard = CardManager.get_card(slot)
 	if card == null:
 		return
-	for power in card.data.powers:
+	for power in card.unlocked:
 		if power.kind == PowerData.Kind.ACTIVE:
 			_use_power(card, power)
 			return
@@ -50,7 +50,15 @@ func _use_power(card: OwnedCard, power: PowerData) -> void:
 	var dir := Vector2.LEFT if last_horizontal_direction == "left" else Vector2.RIGHT
 	var count = power.projectile_count + int(card.get_stat(power, Upgrade.Stat.COUNT))
 	var damage = card.get_stat(power, Upgrade.Stat.DAMAGE)
-
+	if SaveData.is_awake(card.data):
+		damage += RunProgress.config.awake_bonus
+		
+		
+	if sprite.sprite_frames.has_animation(power.id):
+		casting = true
+		sprite.flip_h = last_horizontal_direction == "left"
+		sprite.play(power.id)
+	
 	for i in count:
 		_spawn_effect(power, dir, damage)
 		if i < count - 1:
@@ -149,14 +157,18 @@ func _physics_process(delta: float) -> void:
 
 
 	# Animations
-	if direction != 0:
-		sprite.play("walk_" + last_direction)
-	else:
-		sprite.play("idle_" + last_direction)
+
+	if not casting:
+		if direction != 0:
+			sprite.play("walk_" + last_direction)
+		else:
+			sprite.play("idle_" + last_direction)
 
 	move_and_slide()
 
-
+func _on_anim_finished() -> void:
+	casting = false
+	sprite.flip_h = false
 
 func set_vertical_facing(enabled: bool) -> void:
 	can_face_vertical = enabled
