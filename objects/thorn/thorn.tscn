@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c3j0twu6pea10"]
+
+[ext_resource type="Script" uid="uid://bqptrcqx87ivu" path="res://objects/thorn/thorn.gd" id="1_pd7kk"]
+[ext_resource type="Texture2D" uid="uid://cqmi27cjvjqk" path="res://sprites/thorns.png" id="2_sgw5r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rnx0"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh4tv"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chlda"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8vee"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hq5k"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqdr1"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48rf0"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(96, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bjy0"]
+atlas = ExtResource("2_sgw5r")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7c22h"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rnx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh4tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chlda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8vee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hq5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqdr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48rf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bjy0")
+}],
+"loop": 0,
+"name": &"rise",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6cdh"]
+size = Vector2(18, 32)
+
+[node name="Thorn" type="Area2D" unique_id=1468408838]
+script = ExtResource("1_pd7kk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1688045743]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_7c22h")
+animation = &"rise"
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299269735]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_a6cdh")

@@ -13,6 +13,9 @@ enum Kind {ACTIVE, PASSIVE }
 @export var projectile_count: int =1
 @export var shot_delay: float = 0.05
 @export var upgrades: Array[Upgrade]
+@export var start_delay: float = 0.0
+@export var spacing: float = 0.0
+
 
 	
 	

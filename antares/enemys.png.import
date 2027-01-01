@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbiajjchvf868"
-path="res://.godot/imported/ember_burst_right-Sheet.png-feb15cbdd6dcd81f46905a76b4709600.ctex"
+uid="uid://dpc42t0t47lmo"
+path="res://.godot/imported/enemys.png-bc19477aabbd1940f95523138ab407c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://antares/ember_burst_right-Sheet.png"
-dest_files=["res://.godot/imported/ember_burst_right-Sheet.png-feb15cbdd6dcd81f46905a76b4709600.ctex"]
+source_file="res://antares/enemys.png"
+dest_files=["res://.godot/imported/enemys.png-bc19477aabbd1940f95523138ab407c0.ctex"]
 
 [params]
 

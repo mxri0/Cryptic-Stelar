@@ -1,11 +1,93 @@
 [gd_scene format=3 uid="uid://cnpi10diullll"]
 
 [ext_resource type="Script" uid="uid://bxhuhoo8dppvh" path="res://enemy.gd" id="1_n08dr"]
-[ext_resource type="Texture2D" uid="uid://c8r7j3824ldnu" path="res://enemys/enemy#1.png" id="2_ksayr"]
 [ext_resource type="PackedScene" uid="uid://cb2uclw5rdkhx" path="res://objects/potions/potion.tscn" id="2_xsoh1"]
+[ext_resource type="Texture2D" uid="uid://xkyv2364jq24" path="res://enemys/pepe_idle-Sheet.png" id="3_xsoh1"]
+[ext_resource type="Texture2D" uid="uid://bp4l86n726pbf" path="res://enemys/pepe_walk-Sheet.png" id="4_ucxw4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul0tb"]
+atlas = ExtResource("3_xsoh1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77hp3"]
+atlas = ExtResource("3_xsoh1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6iwv"]
+atlas = ExtResource("3_xsoh1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stfk2"]
+atlas = ExtResource("3_xsoh1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ha5u"]
+atlas = ExtResource("3_xsoh1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfjn1"]
+atlas = ExtResource("4_ucxw4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_533rh"]
+atlas = ExtResource("4_ucxw4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjvps"]
+atlas = ExtResource("4_ucxw4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvdd"]
+atlas = ExtResource("4_ucxw4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1e8yu"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ul0tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77hp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6iwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stfk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ha5u")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfjn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_533rh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjvps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fvdd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsoh1"]
-size = Vector2(20, 11)
+size = Vector2(17, 20)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_efxa6"]
 radius = 84.92938
@@ -17,11 +99,15 @@ radius = 32.06244
 script = ExtResource("1_n08dr")
 potion_scene = ExtResource("2_xsoh1")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=121366575]
-texture = ExtResource("2_ksayr")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1240177007]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_1e8yu")
+animation = &"walk"
+frame = 2
+frame_progress = 0.23320802
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1707715101]
-position = Vector2(0, 2.5)
+position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_xsoh1")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=164625587]

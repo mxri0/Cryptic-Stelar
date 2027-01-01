@@ -38,7 +38,13 @@ func _physics_process(delta:float) -> void:
 			$Sprite2D.flip_h = dir < 0 
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
-		
+	
+	if $Sprite2D is AnimatedSprite2D:
+		if velocity.x != 0:
+			$Sprite2D.play("walk")
+		else:
+			$Sprite2D.play("idle")
+	
 	move_and_slide()
 	_try_attack()
 	
@@ -68,3 +74,6 @@ func _die() -> void:
 	if boss:
 		get_tree().current_scene.get_node("CardScreen").show_boss()
 	queue_free()
+	
+	
+	

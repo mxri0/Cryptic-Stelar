@@ -40,6 +40,12 @@ func _use_slot_power(slot: int) -> void:
 			return
 			
 func _use_power(card: OwnedCard, power: PowerData) -> void:
+	if casting:
+		return
+	
+	if power.spacing > 0 and not is_on_floor():
+		return
+	
 	if power.effect_scene == null:
 		return
 	if power_cooldowns.get(power.id, 0.0) > 0.0:
@@ -59,19 +65,26 @@ func _use_power(card: OwnedCard, power: PowerData) -> void:
 		sprite.flip_h = last_horizontal_direction == "left"
 		sprite.play(power.id)
 	
+	if power.start_delay > 0:
+		await get_tree().create_timer(power.start_delay).timeout
+	
+	var feet = $CollisionShape2D.global_position + Vector2(0, 28)
+	
 	for i in count:
-		_spawn_effect(power, dir, damage)
+		_spawn_effect(power, dir, damage, feet, i)
 		if i < count - 1:
 			await get_tree().create_timer(power.shot_delay).timeout
 			if not is_inside_tree():
 				return
 
-func _spawn_effect(power: PowerData, dir: Vector2, damage: float) -> void:
+func _spawn_effect(power: PowerData, dir: Vector2, damage: float, feet: Vector2, i: int) -> void:
 	var effect = power.effect_scene.instantiate()
 	effect.direction = dir
 	effect.bonus = damage
-	var spawn_y_offset := 14.0 + randf_range(-6.0, 6.0)
-	effect.position = $CollisionShape2D.global_position + Vector2(0, spawn_y_offset)
+	var offset = Vector2(28 * dir.x, 14 + randf_range(-3.0, 3.0))
+	effect.position = sprite.global_position + offset
+	if power.spacing > 0:
+		effect.position = feet + Vector2(power.spacing * (i + 1) * dir.x, 0)
 	get_parent().add_child(effect)
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -86,6 +99,8 @@ func _on_upgrade(up: Upgrade) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if casting and sprite.frame >= 2 and sprite.frame <= 5:
+		return
 	health -= amount
 	print("health ", health)
 	if health <= 0:
@@ -120,13 +135,19 @@ var last_horizontal_direction = "right"
 func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+	
+		if casting and sprite.frame <= 5:
+			velocity.y = 0
+		else:
+			velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not casting:
 		velocity.y = JUMP_VELOCITY
 
 	# left and right
 	var direction = Input.get_axis("left", "right")
+	if casting:
+		direction = 0
 	var speed: float = SPEED * (1.0 + RunProgress.get_stat(Upgrade.Stat.SPEED))
 
 	if direction:
