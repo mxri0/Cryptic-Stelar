@@ -16,7 +16,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("receive_hit"):
 		var mult = 1.0 + bonus + RunProgress.get_stat(Upgrade.Stat.DAMAGE)
-		body.recive_hit(roundi(base_damage * mult))
+		body.receive_hit(roundi(base_damage * mult))
 		
 	
 	

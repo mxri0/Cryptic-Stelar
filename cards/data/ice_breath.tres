@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="PowerData" format=3 uid="uid://cxl121k350555"]
 
+[ext_resource type="PackedScene" uid="uid://bra6plujiaw0m" path="res://objects/ice/Ice.tscn" id="1_b41x5"]
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_hlau3"]
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="3_1nr2i"]
 
 [resource]
 script = ExtResource("1_hlau3")
@@ -8,4 +10,6 @@ id = &"ice_breath"
 display_name = "Ice Breath"
 description = "freez enemys around you for a short period of time"
 kind = 0
+effect_scene = ExtResource("1_b41x5")
+cooldown = 6.0
 metadata/_custom_type_script = "uid://cfyn662x3txyo"

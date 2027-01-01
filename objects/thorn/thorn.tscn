@@ -76,6 +76,7 @@ animations = [{
 size = Vector2(18, 32)
 
 [node name="Thorn" type="Area2D" unique_id=1468408838]
+scale = Vector2(2, 2)
 script = ExtResource("1_pd7kk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1688045743]

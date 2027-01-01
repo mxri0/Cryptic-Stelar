@@ -1,11 +1,18 @@
 [gd_resource type="Resource" script_class="PowerData" format=3 uid="uid://i4e41rrcktx1"]
 
 [ext_resource type="Script" uid="uid://cfyn662x3txyo" path="res://cards/power_data.gd" id="1_bulb1"]
+[ext_resource type="PackedScene" uid="uid://c3j0twu6pea10" path="res://objects/thorn/thorn.tscn" id="1_jp6it"]
+[ext_resource type="Script" uid="uid://dspg86ucrj021" path="res://upgrades/upgrade.gd" id="3_86kfj"]
 
 [resource]
 script = ExtResource("1_bulb1")
 id = &"thorn_rise"
 display_name = "Thorn Rise"
-description = "12 thorns rise from the direction you look"
+description = "6 thorns rise from the direction you look"
 kind = 0
+effect_scene = ExtResource("1_jp6it")
+cooldown = 3.0
+projectile_count = 6
+shot_delay = 0.06
+spacing = 32.0
 metadata/_custom_type_script = "uid://cfyn662x3txyo"
